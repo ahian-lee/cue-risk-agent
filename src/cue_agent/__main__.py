@@ -1,14 +1,17 @@
-"""Run a synthetic demonstration of CUE's abstention behavior."""
+"""CLI for the measured credit-card experiment."""
+from argparse import ArgumentParser
+from pathlib import Path
 
-import json
-
-from .selector import CUEv0
+from .copilot_eval import experiment
 
 
 def main():
-    pairs = [{"pair_id": f"demo-{index}", "features": {}, "delta": 1.0} for index in range(6)]
-    result = CUEv0().fit(pairs).decide({})
-    print(json.dumps(result, indent=2))
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--export-dpo", type=Path, default=Path("outputs/dpo_trajectories.jsonl"))
+    parser.add_argument("--curve-out", type=Path, default=Path("outputs/lambda_pareto.csv"))
+    args = parser.parse_args()
+    experiment(args.runs, args.export_dpo, args.curve_out)
 
 
 if __name__ == "__main__":

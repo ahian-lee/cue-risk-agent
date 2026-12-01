@@ -728,3 +728,19 @@ def bootstrap_placeholder(rows: Sequence[dict[str, Any]], *, seed: int = 0) -> d
         "n": len(values),
         "seed": seed,
     }
+
+
+def continuous_features(facts, names):
+    """Fixed-order continuous inputs and an indicator for every unknown value."""
+    values = np.array([facts.get(name) for name in names], dtype=float)
+    if np.isinf(values).any():
+        raise ValueError("infinite gate input")
+    missing = np.isnan(values)
+    return np.r_[np.where(missing, 0., values), missing.astype(float)]
+
+
+def net_bounds(gain_bounds, token_bounds, penalty):
+    """Project a joint gain/cost rectangle onto utility, in AP per token."""
+    if not math.isfinite(penalty) or penalty < 0:
+        raise ValueError("lambda must be finite and nonnegative")
+    return gain_bounds[0] - penalty * token_bounds[1], gain_bounds[1] - penalty * token_bounds[0]
