@@ -12,7 +12,7 @@ from sklearn.preprocessing import StandardScaler
 
 from .metrics import Decision, PairedOutcome, evaluate_policy, interval_decision
 from .selector import continuous_features, net_bounds
-from .verifier import Operator, Plan, audit_plan_and_outcome
+from .verifier import Operator, Plan, audit_plan_and_outcome, paired_ap_draws
 from .risk_sandbox import BASELINE, OPS, SplitBundle, evaluate_feature_plan, split_bundle, task_windows
 
 NAMES = ("rows", "prevalence", "missing", "val_ap", "overlap", "history_gain", "memory_chars",
@@ -112,7 +112,12 @@ class UtilityGate:
     Each time block gets one vote. Student-t bounds assume comparable block means.
     They describe score bins, not pointwise coverage under temporal drift.
     """
-    def __init__(self, development, calibration, alpha=.1):
+    def __init__(self, development, calibration, alpha=.1, *, split="ridge", predictions=None):
+        self.split, self.alpha, self.draws = split, alpha, {}
+        if predictions is not None and not 0 < alpha < .5:
+            raise ValueError("directional bootstrap requires alpha between zero and one half")
+        if split not in ("ridge", "gap"):
+            raise ValueError("unknown partition")
         if not development or not calibration or not 0 < alpha < 1:
             raise ValueError("need development, independent calibration and 0 < alpha < 1")
         if {p["task"] for p in development} & {p["task"] for p in calibration}:
@@ -135,6 +140,14 @@ class UtilityGate:
             if group is not None:
                 rows.append((group, p["task"], p["delta"], p["extra_tokens"]))
         self.bounds = {}
+        if predictions is not None:
+            for key in (0, 1):
+                members = [p for p in calibration if self.group(p["features"]) == key]
+                self.support[key] = len({p["task"] for p in members})
+                if self.support[key] >= 4:
+                    samples = [(p["task"], *predictions[p["id"]], p["extra_tokens"]) for p in members]
+                    self.draws[key] = paired_ap_draws(samples)
+            return
         frame = pd.DataFrame(rows, columns=["bin", "task", "gain", "cost"])
         for key, sub in frame.groupby("bin"):
             blocks = sub.groupby("task")[["gain", "cost"]].mean()
@@ -152,10 +165,20 @@ class UtilityGate:
         row = continuous_features(features, NAMES)
         if tuple(row[len(NAMES):]) not in self.masks:
             return None
+        if self.split == "gap":
+            if any(pd.isna(features.get(k)) for k in ("val_ap", "draft_val")):
+                return None
+            return int(features["val_ap"] - features["draft_val"] > 0)
         return int(self.cut is not None and self.model.predict([row])[0] > self.cut)
 
     def interval(self, features, penalty):
-        bounds = self.bounds.get(self.group(features))
+        if penalty < 0 or not np.isfinite(penalty):
+            raise ValueError("invalid token price")
+        key = self.group(features)
+        if key in self.draws:
+            gain, cost = self.draws[key]
+            return tuple(np.quantile(gain - penalty * cost, [self.alpha, 1-self.alpha]))
+        bounds = self.bounds.get(key)
         return net_bounds(*bounds, penalty) if bounds is not None else None
 
     def decide(self, features, penalty):

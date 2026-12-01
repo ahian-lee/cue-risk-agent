@@ -12,9 +12,9 @@ import pandas as pd
 
 from .memory import seed_bank, UtilityGate, gate_inputs, plot_curve, retrieve, sweep_lambda_curve
 from .metrics import Decision
-from .risk_sandbox import (BASELINE, OPS, Plan, boundaries, evaluate_feature_plan, fit_validation,
+from .risk_sandbox import (BASELINE, OPS, Plan, boundaries, calibration_scores, evaluate_feature_plan, fit_validation,
                            load_transactions, score_oot, task_windows)
-from .verifier import audit_plan_and_outcome, validate_plan
+from .verifier import checked, validate_plan
 
 PENALTY = .00001
 GRID = (0., .000001, .000005, PENALTY, .000025, .00005, .0001, .00025, .0005, .001, .005)
@@ -71,7 +71,15 @@ def propose(cfg, prompt, receipt):
         tmp.replace(receipt)
     if result["finish_reason"] != "stop":
         raise ValueError(f'incomplete model response: {result["finish_reason"]}')
-    text = result["text"].strip()
+    plan, text = parse_reply(result["text"])
+    tokens = result["usage"]["total_tokens"]
+    if type(tokens) is not int or tokens <= 0:
+        raise ValueError("missing real provider usage")
+    return plan, tokens, text
+
+
+def parse_reply(text):
+    text = text.strip()
     if text.startswith("```") and text.endswith("```"):
         text = text.split("\n", 1)[1].rsplit("```", 1)[0].strip()
     obj = json.loads(text)
@@ -79,10 +87,7 @@ def propose(cfg, prompt, receipt):
         raise ValueError("invalid GLM plan schema")
     plan = Plan(tuple(OPS[name] for name in obj["ops"]), obj["leaves"], obj["trees"], obj["min_child_samples"], obj["balanced"])
     validate_plan(plan)
-    tokens = result["usage"]["total_tokens"]
-    if type(tokens) is not int or tokens <= 0:
-        raise ValueError("missing real provider usage")
-    return plan, tokens, text
+    return plan, text
 
 
 def preference(pair, eta=.001):
@@ -94,12 +99,6 @@ def preference(pair, eta=.001):
             "rejected": pair[worse + "_text"], "chosen_oot_pr_auc": pair[better + "_ap"],
             "rejected_oot_pr_auc": pair[worse + "_ap"], "net_utility_margin": abs(delta),
             "token_cost_diff": pair["extra_tokens"] * (1 if delta > 0 else -1)}
-
-
-def checked(record):
-    if audit_plan_and_outcome(record.plan, record) != "VERIFIED":
-        raise ValueError("unverified OOT measurement")
-    return record
 
 
 def run_block(task, bundle, runs, cfg, out, bank, gate):
@@ -182,7 +181,7 @@ def run_block(task, bundle, runs, cfg, out, bank, gate):
     return pairs, arms
 
 
-def experiment(runs, export_dpo, curve_out):
+def experiment(runs, export_dpo, curve_out, *, legacy_gate=False):
     if runs < 3:
         raise ValueError("at least three independent draws required")
     out = curve_out.parent
@@ -200,8 +199,11 @@ def experiment(runs, export_dpo, curve_out):
     live, gate = [], None
     for phase, a, b in zip(stages, edges[1:], edges[2:]):
         if phase == "eval":
-            gate = UtilityGate(stages["dev"], stages["cal"])
-            print("calibration cut", gate.cut, "task support", gate.support, "bounds", gate.bounds, flush=True)
+            cal_blocks = {f"cal-{i:02}": block for i, block in enumerate(task_windows(df.iloc[edges[2]:edges[3]]))}
+            by_task = {key: [p for p in stages["cal"] if p["task"] == key] for key in cal_blocks}
+            pred = None if legacy_gate else calibration_scores(by_task, cal_blocks)
+            gate = UtilityGate(stages["dev"], stages["cal"], split="ridge" if legacy_gate else "gap", predictions=pred)
+            print("calibration split", gate.split, "task support", gate.support, flush=True)
         for i, block in enumerate(task_windows(df.iloc[a:b])):
             pairs, arms = run_block(f"{phase}-{i:02}", block, runs, cfg, out, bank, gate)
             stages[phase].extend(pairs)
@@ -222,3 +224,22 @@ def experiment(runs, export_dpo, curve_out):
     summary = by_run.groupby("arm").agg(["mean", "std"])
     summary.to_csv(out / "summary.csv")
     print(summary.to_string(), curve.to_string(index=False), f"DPO {len(preferences)}", sep="\n")
+
+
+def paired_rewrites(source, out, bank, pairs):
+    """Complete the measured verified-card branch even if only an ablation uses it."""
+    import shutil
+    by_name = {m.description: m for m in bank if m.status == "VERIFIED"}
+    cfg = configuration()
+
+    def rewrite(p):
+        text = by_name[p["memory"]].text
+        prompt = p["prompt"] + "\nHistorical experiment: " + text + "\nAdapt the evidence to this task."
+        dest = out / (p["id"] + "-verified.json")
+        naive = source / (p["id"] + "-naive.json")
+        if not dest.exists() and json.loads(naive.read_text())["prompt"] == prompt:
+            shutil.copyfile(naive, dest)
+        return propose(cfg, prompt, dest)
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        return list(pool.map(rewrite, pairs))

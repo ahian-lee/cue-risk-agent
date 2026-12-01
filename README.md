@@ -1,27 +1,22 @@
 # CUE risk agent
 
-CUE estimates whether a second GLM call, informed by a historical experiment, improves fraud detection enough to pay for itself. All three agent arms start from the same sampled LightGBM feature plan in each task and repeat. [中文](README_CN.md)
+On 33 shared GLM drafts across 11 chronological fraud-detection tasks, retrieving locally executable plans from offline preference pairs reached **58.18% macro recall at 1% FPR**, versus **40.51%** for unconditional Naive RAG. The anchor policy consumed the draft tokens alone (1,702.5 per task), saving 554.4 tokens on average. It fit roughly three extra LightGBM models locally. Selecting only between the draft and the deterministic baseline already reached 41.52% recall.
 
-On 11 held-out tasks with three draws per task, CUE changed OOT AP by **-0.20477** and saved **554.4 tokens per task** against same-draft Naive RAG. At λ*=0.00001 it applied 0, abstained 33 and rejected 0 times. 0 of 11 grid points used fewer tokens with at least equal AP.
+The paid CUE gate groups drafts by their validation AP shortfall against a deterministic model. A paired whole-task bootstrap estimates the net gain in pooled AP at each token price. At the reference price it refined 14 of 33 drafts and reached 29.39% macro recall. The observed price grid had no paid CUE point dominating Naive RAG.
 
-| Arm | OOT AP | Recall@1% FPR | Tokens / task | Net utility |
-|---|---:|---:|---:|---:|
-| 1_Deterministic_Baseline | 0.29359 ± 0.00000 | 0.33333 ± 0.00000 | 0.0 ± 0.0 | 0.00000 ± 0.00000 |
-| 2_Base_Agent | 0.08195 ± 0.04295 | 0.11212 ± 0.03674 | 1702.5 ± 1391.3 | -0.22867 ± 0.03545 |
-| 3_Naive_RAG_Agent | 0.28672 ± 0.05015 | 0.40505 ± 0.04289 | 2256.8 ± 1379.8 | -0.02944 ± 0.03639 |
-| 4_CUE_Agent | 0.08195 ± 0.04295 | 0.11212 ± 0.03674 | 1702.5 ± 1391.3 | -0.22867 ± 0.03545 |
+The macro AP advantage for anchors (0.45250 vs 0.28672) reversed on pooled AP after validation-negative rank calibration (0.23608 vs 0.31950). All comparisons reuse the previous study’s windows with 23 distinct held-out frauds. Future-window generalization remains unverified.
 
-Each repeat averages eleven tasks. The table reports means and sample standard deviations over three repeats. Utility is AP above the fixed script minus 0.00001 times billed tokens. Each task has one fitted deterministic control shared across repeats.
+A post-hoc negative control using the rejected sides with the same retrieval width reached 53.64% recall and 0.48996 macro AP. The preferred side helped observed recall, while the control had higher AP.
 
 ## Run
 
-Use the project’s local Python environment. Configure `OPENAI_BASE_URL`, `CUE_MODEL=glm-5.3-flash` and `OPENAI_API_KEY` in a mode-600 local `.env`. The experiment reads cached `data/creditcard.csv`. Use a fresh output directory for every independent run.
+Use the local virtual environment and the cached transaction file. Use a fresh output directory for each run.
 
 ```sh
 .venv/bin/python -m pytest -q
-.venv/bin/python -m cue_agent --runs 3 --curve-out outputs/new_run/lambda_pareto.csv --export-dpo outputs/new_run/dpo_trajectories.jsonl
+.venv/bin/python -m cue_agent --paired-source outputs/round2_run --output-dir outputs/new_comparison
+.venv/bin/python -m cue_agent --paired-source outputs/round2_run --anchor-policy outputs/round3/anchor_policy.json --output-dir outputs/new_local
+.venv/bin/python -m cue_agent --runs 3 --curve-out outputs/new_live/lambda_pareto.csv --export-dpo outputs/new_live/dpo_trajectories.jsonl
 ```
 
-The chronological stages contain a historical card library, thirteen development tasks, eleven calibration tasks and eleven evaluation tasks. The fixed baseline uses V1–V28 and Amount. Seven optional operators and three tree hyperparameters plus class weighting define the search space. Raw elapsed seconds stay out of the model matrix.
-
-Naive RAG retrieves from the full history pool and always revises. CUE retrieves audited cards, prioritizes historical joint gains, and applies a calibrated ridge-score policy. Abstention and rejection retain the shared draft with zero additional live API cost. Other prices are evaluated using separately identified counterfactuals when necessary. [Cost/AP and action fractions](docs/lambda_pareto.svg) · [Results](RESULTS.md) · [Handoff](AI_HANDOFF/02_REPORT.md) · [Dataset](https://www.tensorflow.org/tutorials/structured_data/imbalanced_data)
+Local anchor replay uses only draft receipts, the exported policy and the dataset. Paid comparisons use the configured GLM service for missing branches. The default four-arm run uses the gap/pooled gate. Use `--legacy-gate` to reproduce the previous selector. [中文](README_CN.md) · [Results](RESULTS.md) · [Experiment report and research sources](AI_HANDOFF/02_REPORT.md)

@@ -56,3 +56,54 @@ def audit_plan_and_outcome(plan, record):
     if any(m is None or not isfinite(m) for m in metrics):
         return "UNKNOWN"
     return "VERIFIED" if all(0 <= m <= 1 for m in metrics) else "INVALID"
+
+
+def paired_ap_draws(samples, draws=2000, seed=71):
+    """Bootstrap pooled AP and mean incremental tokens with one weight per time task.
+
+    Each sample is (task, labels, draft scores, revised scores, extra tokens).
+    Predictions within a task and repeat always move together on both branches.
+    """
+    import numpy as np
+
+    tasks, group = np.unique([s[0] for s in samples], return_inverse=True)
+    counts = np.random.default_rng(seed).multinomial(len(tasks), np.full(len(tasks), 1 / len(tasks)), size=draws)
+    y = np.concatenate([s[1] for s in samples])
+    blocks = np.repeat(group, [len(s[1]) for s in samples])
+    if not np.isin(y, [0, 1]).all() or any(np.sum(s[1]) == 0 for s in samples):
+        raise ValueError("pooled AP requires measured binary outcomes with positives in each window")
+    ap = []
+    for col in (2, 3):
+        if any(len(s[col]) != len(s[1]) for s in samples):
+            raise ValueError("predictions must match each window")
+        scores = np.concatenate([s[col] for s in samples])
+        if not np.isfinite(scores).all():
+            raise ValueError("invalid scores")
+        levels, rank = np.unique(-scores, return_inverse=True)
+        n = np.zeros((len(tasks), len(levels)))
+        pos = np.zeros_like(n)
+        np.add.at(n, (blocks, rank), 1)
+        np.add.at(pos, (blocks, rank), y)
+        estimates = []
+        for w in np.array_split(counts, max(1, (draws + 63) // 64)):
+            hits = w @ pos
+            precision = hits.cumsum(axis=1) / np.maximum(1, (w @ n).cumsum(axis=1))
+            estimates.extend((precision * hits).sum(axis=1) / hits.sum(axis=1))
+        ap.append(np.array(estimates))
+    cost = np.array([s[4] for s in samples])
+    if not np.isfinite(cost).all() or (cost <= 0).any():
+        raise ValueError("expected measured positive incremental token costs")
+    cost_mean = (counts @ np.bincount(group, weights=cost)) / (counts @ np.bincount(group))
+    return ap[1] - ap[0], cost_mean
+
+
+def measured_plan(spec):
+    plan = Plan(**{**spec, "operators": tuple(Operator(**op) for op in spec["operators"])})
+    validate_plan(plan)
+    return plan
+
+
+def checked(record):
+    if audit_plan_and_outcome(record.plan, record) != "VERIFIED":
+        raise ValueError("unverified OOT measurement")
+    return record

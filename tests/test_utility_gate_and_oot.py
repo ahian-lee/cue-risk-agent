@@ -193,3 +193,39 @@ def test_bank_amount_cutoff_precedes_both_cohort_validation_periods():
         tr, va, test = (b.frame.iloc[s] for s in b.sections)
         assert tr.Time.max() < val_start <= va.Time.min()
         assert va.Time.max() < oot_start <= test.Time.min()
+
+
+def test_pooled_ap_draws_recompute_tied_scores_and_keep_pairs():
+    from cue_agent.verifier import paired_ap_draws
+    from sklearn.metrics import average_precision_score
+    y = np.array([0, 1, 1, 0])
+    base, revised = np.array([.5, .5, .3, .4]), np.array([.1, .4, .3, .2])
+    rows = [(s, y, base, revised, 19) for s in ("a", "b", "c", "d") for _ in range(3)]
+    gain, costs = paired_ap_draws(rows, draws=113)
+    assert np.allclose(gain, average_precision_score(y,revised)-average_precision_score(y,base))
+    assert np.all(costs == 19)
+
+
+def test_gap_bucket_needs_evidence_for_rescue():
+    dev, cal = gate_rows("fit"), gate_rows("cal")
+    predictions = {}
+    for p in dev + cal:
+        p["features"]["draft_val"] = .25
+        p["id"] = p["task"]+str(p["features"]["val_ap"])
+        predictions[p["id"]] = (np.array([0,1]), np.array([0,1]), np.array([1,0]))
+    gate = UtilityGate(dev, cal, split="gap", predictions=predictions)
+    assert gate.decide({"val_ap":1., "draft_val":.25}, 0) == Decision.REJECT
+    assert gate.decide({"val_ap":1., "draft_val":None}, 0) == Decision.ABSTAIN
+    assert gate.support == {0:6, 1:6}
+
+
+def test_anchor_selection_favors_current_validation_and_deduplicates():
+    from types import SimpleNamespace
+    from cue_agent.risk_sandbox import select_anchor_plan
+    draft, preferred = Plan((), 4, 40), Plan((), 6, 70)
+    f = dict(val_ap=.5, draft_val=.2, rows=100, prevalence=.01, leaves=4, min_child=20)
+    bank = [("dev-01", f, preferred), ("dev-02", f, preferred)]
+    def fit(p):
+        return SimpleNamespace(val_ap={draft:.2, BASELINE:.5, preferred:.4}[p])
+    fallback, choice, extra = select_anchor_plan(bank, 3, f, draft, fit)
+    assert fallback == choice == BASELINE and extra == {preferred}

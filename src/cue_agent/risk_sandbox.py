@@ -182,3 +182,62 @@ def score_oot(fitted):
 
 def evaluate_feature_plan(plan, split_bundle):
     return score_oot(fit_validation(plan, split_bundle))
+
+
+def pooled_scores(fit):
+    """Put independent windows on a common validation-negative percentile scale."""
+    frame = fit.bundle.frame
+    pred = fit.model.predict_proba(features(frame, fit.plan))[:, 1]
+    _, val, oot = fit.bundle.sections
+    ref = np.sort(pred[val][frame.Class.iloc[val].to_numpy() == 0])
+    if not len(ref):
+        raise ValueError("validation needs negatives for rank calibration")
+    left, right = ref.searchsorted(pred[oot]), ref.searchsorted(pred[oot], side="right")
+    return frame.Class.iloc[oot].to_numpy(), (left + right + 1) / (2 * (len(ref) + 1))
+
+
+def anchor_candidates(positives, query, width):
+    """Nearest distinct preference-winning plans in standardized pre-decision context."""
+    if not positives:
+        return []
+    def coords(f):
+        return [f["val_ap"]-f["draft_val"], f["draft_val"], np.log(f["rows"]),
+                np.log(f["prevalence"]), np.log(f["leaves"]), np.log(f["min_child"])]
+    matrix = np.array([coords(f) for _, f, _ in positives])
+    scale = matrix.std(axis=0)
+    distances = np.linalg.norm((matrix - coords(query)) / np.where(scale > 1e-8, scale, 1.), axis=1)
+    plans = list(dict.fromkeys(positives[i][2] for i in np.argsort(distances, kind="stable")))
+    return plans[:width]
+
+
+def select_anchor_plan(library, width, query, draft, fit):
+    """Choose a plan using only already visible context and local validation fits.
+
+    fit(plan) may cache Training/Val results. A server can pass a ValidationFit
+    provider without providing an API client, test labels, or OOT predictions.
+    """
+    candidates = anchor_candidates(library, query, width)
+    control = max((draft, BASELINE), key=lambda plan: fit(plan).val_ap)
+    selected = max([control, *candidates], key=lambda plan: fit(plan).val_ap)
+    return control, selected, set(candidates) - {draft, BASELINE}
+
+
+def calibration_scores(pairs, blocks):
+    """Reconstruct paired OOT score vectors only for the calibration stage."""
+    from .verifier import measured_plan
+    result = {}
+    for task, block in blocks.items():
+        cache = {}
+        for row in pairs[task]:
+            scores = []
+            for role in ("base", "revised"):
+                plan = measured_plan(row[role+"_plan"])
+                if plan not in cache:
+                    fit = fit_validation(plan, block)
+                    cache[plan] = score_oot(fit).oot_pr_auc, pooled_scores(fit)
+                observed, (y, rank) = cache[plan]
+                if not np.isclose(observed, row[role+"_ap"]):
+                    raise ValueError("calibration record mismatch")
+                scores.append(rank)
+            result[row["id"]] = y, *scores
+    return result
