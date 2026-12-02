@@ -1,12 +1,12 @@
 # CUE-Agent: Counterfactual Utility Gating & On-Demand Adaptation for Temporal Fraud Risk
 
-[中文主页](README_CN.md) · [Full Results](RESULTS.md) · [Online Protocol](docs/v5_protocol.md) · [Cross-Model & Microsecond Scoring (V6)](docs/v6_business_fast.md) · [Pretrained Judges & Qwen3-4B SFT (V7/V8)](docs/v7_pretrained.md) · [Agent Routing SFT (V9)](docs/v9_agent_sft.md)
+[中文主页](README_CN.md) · [Full Results](RESULTS.md) · [Online Protocol](docs/v5_protocol.md)
 
-Temporal fraud and wash-trade detection faces a sharp production trade-off: static local tree ensembles degrade or spike false positives under distribution shift, per-transaction LLM scoring (`~70–650 ms`) is too slow for real-time authorization, and unconditional per-window LLM prompting (`Naive RAG` / `Always-LLM`) incurs unnecessary latency, token cost, and negative transfer.
+Temporal fraud and wash-trade detection faces a production trade-off: static local tree ensembles degrade or spike false positives under distribution shift, whereas unconditional per-window LLM prompting (`Naive RAG` / `Always-LLM`) incurs unnecessary latency, token cost, and negative transfer.
 
-**CUE-Agent** separates real-time transaction scoring from cost-aware inter-window adaptation:
-1. **Real-Time Scoring Plane (`0` remote calls)**: Locally calibrated tree ensembles (`arcsinh` margin compression + validation Platt scaling) score individual transactions at **`44.86 µs` core P99**, applying alert thresholds pre-locked strictly at the 99th percentile of prior validation negatives.
-2. **Inter-Window Adaptation Plane (`CUE` utility routing)**: Across chronological windows, CUE estimates counterfactual net utility $\Delta R_{\text{OOT}} - \lambda \cdot \text{Cost}$ to curate verified model portfolios (`chosen`) and trigger live LLM feature/adapter synthesis only when expected marginal return justifies cost. Skipped windows open **zero sockets (`9.04 ms` warm latency)**, and provider timeouts fall back **100% losslessly** to frozen local scores and thresholds.
+**CUE-Agent** models counterfactual net utility $\Delta R_{\text{OOT}} - \lambda \cdot \text{Cost}$ to decide both *which historical model configurations to retain* and *when live LLM adaptation is worth the request cost*:
+1. **Locally Calibrated Portfolio (`0` remote calls)**: Curates high-utility historical configurations (`chosen`) with `arcsinh` margin compression and validation Platt scaling across windows, locking alert thresholds strictly at the 99th percentile of prior validation negatives.
+2. **On-Demand Routing & Causal Verification**: Evaluates marginal refresh return across windows—skipped windows open **zero sockets (`9.04 ms` warm latency)**, and provider timeouts fall back **100% losslessly** to frozen local scores and thresholds, while paired forks export leak-free DPO preference trajectories.
 
 ---
 
@@ -55,14 +55,6 @@ Evaluated on **40,521 chronological Mt. Gox development validation trades** (**6
 - **Instrumentation & Scope**: Means and sample standard deviations across three independent live API runs on identical trades. Skipped windows open zero sockets (`9.04 ms` warm latency), and 3/3 injected HTTP timeouts fell back identically to local scores and thresholds. Overall, `CUE-Router` achieved higher Pooled AP (`0.2533` vs `0.2456`) and higher TP (`290.7` vs `285.0`) with lower variance than the simple drift/disagreement rule, with 4 additional false alerts per run and 2 more calls across 3 runs; on the 2 pre-flagged volatile windows, the simple rule had slightly higher slice AP (`0.1917` vs `0.1901`), and exhaustive 163-mask search showed static pre-locked quantiles induce an unavoidable FP floor when recall rises under sharp shift—so the 48,239-trade holdout remains sealed per pre-registration.
 
 ![True and false alerts in flagged development windows](docs/v5_alerts.svg)
-
----
-
-## Extended Studies: Cross-Model Routing, Microsecond Cascade & Qwen3-4B SFT
-
-- **[V6 Generator Swap & Microsecond Scoring](docs/v6_business_fast.md)**: Head-to-head `GLM-5.3-Flash` vs `DeepSeek-V4.1-Flash` evaluation across trade-count and BTC-volume metrics, plus single-trade CPU latency benchmarks (`44.86 µs` P99 for dual LightGBM, `3.95 µs` for a 24-unit neural head).
-- **[V7/V8 Local Pretrained Judges & Qwen3-4B QLoRA SFT](docs/v7_pretrained.md)**: Fine-tuning `Qwen3-4B` on a single RTX 4090 calibrated mean risk scores from `98.0%` to `19.0%` (`18.6%` true base rate, Brier `0.7830 → 0.1507`) and resolved BF16 readout quantization collapse (`5` discrete levels $\rightarrow$ `510` continuous levels via FP32 A/B projection).
-- **[V9 Agent Revision Routing SFT](docs/v9_agent_sft.md)**: QLoRA fine-tuning `Qwen3-4B` on counterfactual net-utility labels (`89 ms` median latency) improved revision-candidate ranking AP from `0.610` to `0.693`.
 
 ---
 

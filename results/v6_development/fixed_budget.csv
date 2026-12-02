@@ -1,7 +1,0 @@
-mode,budget,reviews,detected,cases
-fast,0.005,200,53,6417
-fast,0.01,400,96,6417
-local,0.005,200,87,6417
-local,0.01,400,147,6417
-table,0.005,200,79,6417
-table,0.01,400,115,6417
