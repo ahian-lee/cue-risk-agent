@@ -40,11 +40,11 @@ def summarize(directory):
     return result,summary
 
 
-def verify(directory):
+def verify(directory, *, expected_windows=None):
     directory=Path(directory)
     rows=[json.loads(f.read_text()) for f in directory.glob('cal-*.json')]
     frame = pd.DataFrame(rows)
-    expected = 8 if directory.name.startswith("v5_market") else 9
+    expected = expected_windows if expected_windows is not None else (8 if directory.name.startswith("v5_market") else 9)
     if set(frame.run) != set(range(3)) or set(frame.window) != set(range(expected)):
         raise ValueError("missing development window or run")
     if len(rows) != expected * 3 * 4:

@@ -35,10 +35,14 @@ def model_predict(x,y,start,end,features,leaves,child,trees,ops=()):
             else:raise ValueError("unsupported interaction")
             data[f'op{i}']=col
         return data
-    m=LGBMClassifier(num_leaves=leaves,min_child_samples=child,n_estimators=trees,verbosity=-1,n_jobs=4,
-                     random_state=71,deterministic=True,force_col_wise=True)
-    m.fit(transform(start,end),y[start:end])
-    return lambda a,b:m.booster_.predict(transform(a,b),num_threads=4)
+    booster = fit_booster(transform(start,end), y[start:end], leaves, child, trees)
+    return lambda a,b:booster.predict(transform(a,b),num_threads=4)
+
+
+def fit_booster(features, labels, leaves, child, trees):
+    model = LGBMClassifier(num_leaves=leaves, min_child_samples=child, n_estimators=trees,
+                           verbosity=-1, n_jobs=4, random_state=71, deterministic=True, force_col_wise=True)
+    return model.fit(features, labels).booster_
 
 
 def split_rows(df,fractions):
@@ -73,16 +77,18 @@ def specscores(plan,x,y,train_stop,begin,end):
     return predict(begin,end)
 
 
-def local_models(x,y,train_end):
-    base=['size','rounded','sin','cos']
+def local_specs(x):
+    base = ["size", "rounded", "sin", "cos"]
     if "buyer_step" in x:
-        return [model_predict(x,y,0,train_end,base+['count900','dev900'],15,40,100),
-                model_predict(x,y,0,train_end,list(x),15,80,120)]
-    return [model_predict(x,y,0,train_end,base,31,20,100),
-            model_predict(x,y,0,train_end,base+['count900','dev900'],15,40,100)]
+        return [(base+["count900","dev900"],15,40,100), (list(x),15,80,120)]
+    return [(base,31,20,100), (base+["count900","dev900"],15,40,100)]
 
 
-def trade_experiment(df,out,runs=3,*,rich=False,micro=False,marginal=False):
+def local_models(x,y,train_end):
+    return [model_predict(x,y,0,train_end,*spec) for spec in local_specs(x)]
+
+
+def trade_experiment(df,out,runs=3,*,rich=False,micro=False,marginal=False,model=None):
     import json
     from pathlib import Path
     from time import perf_counter
@@ -92,6 +98,9 @@ def trade_experiment(df,out,runs=3,*,rich=False,micro=False,marginal=False):
     from .online import serve
     from .reuse import quality
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
+    def request_config():
+        cfg = configuration()
+        return dict(cfg, CUE_MODEL=model) if model else cfg
     x=history_features(df) if rich else frame_features(df)
     if micro:
         x = micro_features(df, x)
@@ -154,13 +163,15 @@ def trade_experiment(df,out,runs=3,*,rich=False,micro=False,marginal=False):
                     if q<=utility:return best,False
                     caches[phase,run,arm]=spec
                     return trial,True
-                (scores,cut),log=serve(decide,lambda:frozen,adapt,configuration,prompt,15)
+                (scores,cut),log=serve(decide,lambda:frozen,adapt,request_config,prompt,15)
                 if log['status']=='local' and best is not frozen:scores,cut=best;log['status']='reuse'
                 log['elapsed_ms']=(perf_counter()-start)*1000
                 row=dict(phase=phase,window=i,run=run,arm=arm,diag=inputs,high=bool(flags.any()),
                          high_disagreement=bool(flags[0]),high_drift=bool(flags[1]),threshold=cut,labels=y[a:b].tolist(),
                          scores=scores.tolist(),local_scores=frozen[0].tolist(),local_threshold=frozen[1],**log)
                 (out/f'{phase}-{i}-{run}-{arm}.json').write_text(json.dumps(row))
+                if model and log["status"] in ("http_400_local", "http_401_local", "http_403_local", "http_404_local"):
+                    raise ValueError(f"Model request failed: {model} {log['status']}")
                 if phase=='fit':
                     if marginal:
                         row = dict(row, diag=context, local_scores=best[0].tolist(), local_threshold=best[1])
@@ -219,8 +230,9 @@ def main():
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--micro", action="store_true", help="use stronger local models for all four arms")
     parser.add_argument("--marginal", action="store_true", help="estimate the incremental utility of refreshing the cached adapter")
+    parser.add_argument("--model", help="override only the model ID for this experiment")
     args = parser.parse_args()
-    trade_experiment(pd.read_csv(args.development), args.output_dir, args.runs, rich=True, micro=args.micro, marginal=args.marginal)
+    trade_experiment(pd.read_csv(args.development), args.output_dir, args.runs, rich=True, micro=args.micro, marginal=args.marginal, model=args.model)
     runs, summary = summarize(args.output_dir)
     runs.to_csv(args.output_dir / "runs.csv", index=False)
     summary.to_csv(args.output_dir / "summary.csv")

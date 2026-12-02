@@ -1,0 +1,24 @@
+{
+  "glm": {
+    "all_ap": false,
+    "all_recall": false,
+    "all_fpr": false,
+    "high_ap": false,
+    "high_recall": false,
+    "high_fpr": false,
+    "requests_vs_rule": true,
+    "half_requests": true,
+    "half_latency_ms": true
+  },
+  "deepseek": {
+    "all_ap": true,
+    "all_recall": false,
+    "all_fpr": true,
+    "high_ap": true,
+    "high_recall": true,
+    "high_fpr": false,
+    "requests_vs_rule": true,
+    "half_requests": true,
+    "half_latency_ms": true
+  }
+}
