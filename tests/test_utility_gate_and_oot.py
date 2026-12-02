@@ -229,3 +229,48 @@ def test_anchor_selection_favors_current_validation_and_deduplicates():
         return SimpleNamespace(val_ap={draft:.2, BASELINE:.5, preferred:.4}[p])
     fallback, choice, extra = select_anchor_plan(bank, 3, f, draft, fit)
     assert fallback == choice == BASELINE and extra == {preferred}
+
+
+def test_missing_offline_receipt_never_requests_network(tmp_path):
+    from cue_agent.copilot_eval import propose
+    with pytest.raises(FileNotFoundError, match="offline receipt"):
+        propose({"offline": True, "CUE_MODEL": "glm-5.3-flash"}, "test", tmp_path/"absent.json")
+
+
+def test_ledger_features_ignore_outcome_and_account_identity():
+    from cue_agent.ledger import design
+    frame = pd.DataFrame({"value":[.1], "gas":[21000], "price":[4], "nonce":[2],
+                          "size":[0], "kind":[2], "method":["0x"], "label":[0], "sender":["a"]})
+    old = design(frame, np.array(["0x"]), True)
+    new = design(frame.assign(label=1, sender="b"), np.array(["0x"]), True)
+    np.testing.assert_array_equal(old, new)
+
+
+def test_unfiltered_control_counterbalances_all_recipes_without_outcomes():
+    from collections import Counter
+    from cue_agent.ledger import RECIPES
+    from cue_agent.ledger_eval import control_ids
+    banks = {"chosen": [0, 3], "rejected": [2, 8]}
+    used = Counter()
+    for task in range(8):
+        for run in range(3):
+            ids = control_ids({"task": f"blind-{task:02}", "run": run}, "unfiltered", banks)
+            assert len(set(ids)) == 2
+            used.update(ids)
+    assert set(used) == set(range(len(RECIPES)))
+    assert set(used.values()) == {4}
+
+
+def test_empty_positive_window_kept_in_macro_and_recall_undefined():
+    from cue_agent.ledger_eval import prior_table
+    from cue_agent.ledger import DEFAULT, RECIPES
+    class NoCall:
+        def predict(self, inputs):
+            return np.zeros(len(inputs))
+    rows = [dict(task=f"test-{i:02}", run=0, x=[0]*5, y=np.array(y),
+                 scores=np.tile([.1,.9], (len(RECIPES), 1)), draft=DEFAULT, paid=DEFAULT,
+                 cost=2, extra=1) for i,y in enumerate(([0,1],[0,0]))]
+    stats = prior_table(rows, NoCall(), {"chosen":[DEFAULT]}, [1.])
+    assert stats.recall.isna().all()
+    assert stats.recall_supported.eq(1.).all()
+    assert stats.macro.eq(.5).all()

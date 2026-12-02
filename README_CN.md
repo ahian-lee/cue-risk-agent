@@ -1,32 +1,20 @@
-# CUE 风控特征实验
+# CUE-Agent · 交易欺诈识别
 
-在与第二轮相同的 33 份 GLM 初稿上，偏好锚点在零额外 LLM 调用下达到 **58.18%** 宏召回，高于 Naive RAG 的 **40.51%**。付费门控恢复了分级决策，宏召回为 **29.39%**。
+**独立盲测未通过全部验收，未封板。** 锁定策略在 4,639 笔末段交易（1,022 个正例）上获得 Macro AP **0.57185**、Pooled AP **0.83406**。8 窗宏 Recall@1% FPR 为 **UNKNOWN**。相对 Naive RAG 节省 **75.1%** 的线上 LLM tokens。价格扫描有 3 个不同实测成本–AP 工作点，11/11 个价格同时严格支配 Naive 的两项 AP 与成本。
 
-| 策略 | 宏 OOT AP | Recall@1% FPR | tokens/任务 | 净效用 |
+CUE 把历史交易回测中表现较好的模型方案保存在本地。在新窗口开始前，它估计两次 GLM 调用相对本地方案的增量 AP/token，再决定是否付费。免费路径只用历史候选。付费路径结合历史候选、GLM 初稿和改写。
+
+| Policy | Macro AP | Pooled AP | Recall@1% FPR | Tokens/task |
 |---|---:|---:|---:|---:|
-| 确定性脚本 | 0.29359 ± 0.00000 | 0.33333 ± 0.00000 | 0.0 ± 0.0 | 0.00000 ± 0.00000 |
-| 共享 GLM 初稿 | 0.08195 ± 0.04295 | 0.11212 ± 0.03674 | 1702.5 ± 1391.3 | -0.22867 ± 0.03545 |
-| Naive RAG | 0.28672 ± 0.05015 | 0.40505 ± 0.04289 | 2256.8 ± 1379.8 | -0.02944 ± 0.03639 |
-| 缺口 + pooled bootstrap | 0.18668 ± 0.11654 | 0.29394 ± 0.13677 | 1925.0 ± 1417.5 | -0.12616 ± 0.10238 |
-| 初稿与默认模型验证选优 | 0.35930 ± 0.05642 | 0.41515 ± 0.07767 | 1702.5 ± 1391.3 | 0.04869 ± 0.04644 |
-| 验证选优 + 偏好锚点 | 0.45250 ± 0.04867 | 0.58182 ± 0.05845 | 1702.5 ± 1391.3 | 0.14189 ± 0.03785 |
+| Deterministic Baseline | 0.48346 ± 0.00000 | 0.69014 ± 0.00000 | UNKNOWN | 0.0 ± 0.0 |
+| Base Agent | 0.51852 ± 0.01655 | 0.72987 ± 0.03741 | UNKNOWN | 253.8 ± 2.4 |
+| Naive RAG | 0.54392 ± 0.04217 | 0.79140 ± 0.04307 | UNKNOWN | 529.1 ± 4.1 |
+| CUE-Agent (chosen) | 0.57185 ± 0.00160 | 0.83406 ± 0.01474 | UNKNOWN | 132.0 ± 0.9 |
+| Rejected control | 0.51447 ± 0.00189 | 0.73957 ± 0.01325 | UNKNOWN | 132.0 ± 0.9 |
+| Unfiltered control | 0.49833 ± 0.02314 | 0.75459 ± 0.01151 | UNKNOWN | 132.0 ± 0.9 |
 
-每轮先平均 11 个任务，再对三轮取均值和样本标准差。当前结论限于历史任务宏平均。锚点的 pooled AP 为 0.23608，低于 Naive 的 0.31950。
+同一批交易的三次 GLM 独立采样，共享确定性模型和冻结策略。各轮先对 8 个连续时间窗口计算等权宏指标，再拼接该轮全部交易算 pooled AP。表内为跨三轮均值 ± 样本标准差。末段各窗正例数为 368、384、235、29、2、4、0、0。Macro AP 保留所有窗口，零正例窗遵循 sklearn 的 AP=0 约定。宏召回的两个分母为零，不能据此宣称召回验收通过。
 
-事后把锚点换成 rejected 端，宏召回仍有 53.64%，宏 AP 为 0.48996。历史候选加验证选优本身贡献了收益，偏好方向的独立优势仍待验证。
+离线复核命令为 `.venv/bin/python -m cue_agent --verify-repro`。从仓库根目录执行，需要本地缓存的交易、冻结策略和真实 API 回执。
 
-## 使用
-
-```sh
-.venv/bin/python -m pytest -q
-# 读取已采样的三轮初稿。新目录会补采尚未缓存的真实反事实。
-.venv/bin/python -m cue_agent --paired-source outputs/round2_run --output-dir outputs/new_comparison
-# 只执行本地锚点策略，输入已采样初稿及导出的策略。
-.venv/bin/python -m cue_agent --paired-source outputs/round2_run --anchor-policy outputs/round3/anchor_policy.json --output-dir outputs/new_local
-# 新的四臂真实实跑；第二轮算法可加 --legacy-gate。
-.venv/bin/python -m cue_agent --runs 3 --curve-out outputs/new_live/lambda_pareto.csv --export-dpo outputs/new_live/dpo_trajectories.jsonl
-```
-
-标准入口基于验证 AP 缺口与配对整窗 bootstrap 判定是否再调用 GLM。扩展比较另行评估开发/校准偏好库和默认模型兜底。本地模式使用已导出的锚点策略和原始初稿回执，不需要模型凭证。真实调用使用 mode-600 的本地 .env 中已有的 OPENAI_BASE_URL、CUE_MODEL、OPENAI_API_KEY。数据缓存位于 data/creditcard.csv。
-
-[结果表](RESULTS.md) · [实验及论文来源](AI_HANDOFF/02_REPORT.md) · [效果与成本曲线](docs/lambda_pareto.svg) · [English](README.md)
+[完整结果](RESULTS.md) · [λ 曲线](docs/lambda_pareto.svg) · [终审报告](AI_HANDOFF/02_REPORT.md)

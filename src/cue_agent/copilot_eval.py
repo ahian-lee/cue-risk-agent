@@ -38,12 +38,14 @@ def configuration():
             for k in ("OPENAI_BASE_URL", "OPENAI_API_KEY", "CUE_MODEL")}
 
 
-def propose(cfg, prompt, receipt):
+def propose(cfg, prompt, receipt, *, parser=None):
     if receipt.exists():
         result = json.loads(receipt.read_text())
         if result["prompt"] != prompt or result["requested_model"] != cfg["CUE_MODEL"]:
             raise ValueError("cached request differs from this experiment")
     else:
+        if cfg.get("offline"):
+            raise FileNotFoundError(f"offline receipt missing: {receipt.name}")
         body = {"model": cfg["CUE_MODEL"], "temperature": .7, "max_tokens": 16384, "reasoning_effort": "low",
                 "messages": [{"role": "user", "content": prompt}]}
         req = Request(cfg["OPENAI_BASE_URL"].rstrip("/") + "/chat/completions", json.dumps(body).encode(),
@@ -71,7 +73,7 @@ def propose(cfg, prompt, receipt):
         tmp.replace(receipt)
     if result["finish_reason"] != "stop":
         raise ValueError(f'incomplete model response: {result["finish_reason"]}')
-    plan, text = parse_reply(result["text"])
+    plan, text = (parser or parse_reply)(result["text"])
     tokens = result["usage"]["total_tokens"]
     if type(tokens) is not int or tokens <= 0:
         raise ValueError("missing real provider usage")
@@ -181,7 +183,7 @@ def run_block(task, bundle, runs, cfg, out, bank, gate):
     return pairs, arms
 
 
-def experiment(runs, export_dpo, curve_out, *, legacy_gate=False):
+def experiment(runs, export_dpo, curve_out, *, legacy_gate=False, offline=False):
     if runs < 3:
         raise ValueError("at least three independent draws required")
     out = curve_out.parent
@@ -194,7 +196,7 @@ def experiment(runs, export_dpo, curve_out, *, legacy_gate=False):
     edges = [0, *boundaries(df, (.12, .40, .72)), len(df)]
     print("transactions", len(df), "phase boundaries", edges, flush=True)
     bank = seed_bank(df.iloc[:edges[1]], out)
-    cfg = configuration()
+    cfg = {"CUE_MODEL": "glm-5.3-flash", "offline": True} if offline else configuration()
     stages = {"dev": [], "cal": [], "eval": []}
     live, gate = [], None
     for phase, a, b in zip(stages, edges[1:], edges[2:]):
@@ -226,11 +228,11 @@ def experiment(runs, export_dpo, curve_out, *, legacy_gate=False):
     print(summary.to_string(), curve.to_string(index=False), f"DPO {len(preferences)}", sep="\n")
 
 
-def paired_rewrites(source, out, bank, pairs):
+def paired_rewrites(source, out, bank, pairs, *, offline=False):
     """Complete the measured verified-card branch even if only an ablation uses it."""
     import shutil
     by_name = {m.description: m for m in bank if m.status == "VERIFIED"}
-    cfg = configuration()
+    cfg = {"CUE_MODEL": "glm-5.3-flash", "offline": True} if offline else configuration()
 
     def rewrite(p):
         text = by_name[p["memory"]].text

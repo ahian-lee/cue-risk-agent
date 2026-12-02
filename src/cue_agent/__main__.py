@@ -89,7 +89,7 @@ def paired_effects(frame):
     return pd.DataFrame(rows)
 
 
-def compare(source, out):
+def compare(source, out, *, offline=False):
     out.mkdir(parents=True, exist_ok=True)
     if any((out / f).exists() for f in ("summary.csv", "decisions.jsonl", "lambda_pareto.csv")):
         raise FileExistsError("use a fresh comparison output directory")
@@ -125,7 +125,7 @@ def compare(source, out):
     for task, block in blocks["eval"].items():
         cache = WindowFits(block)
         rows = pairs["eval"][task]
-        for p, (revised, extra, _) in zip(rows, paired_rewrites(source, out, bank, rows)):
+        for p, (revised, extra, _) in zip(rows, paired_rewrites(source, out, bank, rows, offline=offline)):
             f = p["features"]
             draft, naive = measured_plan(p["base_plan"]), measured_plan(p["naive_plan"])
             if not np.allclose([cache.fit(BASELINE).val_ap, cache.fit(draft).val_ap], [f["val_ap"], f["draft_val"]]):
@@ -198,6 +198,42 @@ def replay_anchors(source, artifact, out):
                 stream.write(json.dumps(row)+"\n")
 
 
+def verify_repro():
+    """Rebuild historical paired inputs and policy tables from provider receipts."""
+    from shutil import copyfile
+    if not Path("data/creditcard.csv").is_file():
+        raise FileNotFoundError("offline replay requires cached data/creditcard.csv")
+    source = Path("outputs/round2_run")
+    archive = Path("outputs/round3_control")
+    with TemporaryDirectory() as temp:
+        base, comparison = Path(temp)/"base", Path(temp)/"comparison"
+        base.mkdir()
+        comparison.mkdir()
+        for pattern in ("*-draft.json", "*-development.json", "*-naive.json", "*-cue.json", "*-counterfactual.json"):
+            for receipt in source.glob(pattern):
+                copyfile(receipt, base/receipt.name)
+        for receipt in archive.glob("*-verified.json"):
+            copyfile(receipt, comparison/receipt.name)
+        experiment(3, base/"dpo_trajectories.jsonl", base/"lambda_pareto.csv", legacy_gate=True, offline=True)
+        compare(base, comparison, offline=True)
+        checks = [(base/"dpo_trajectories.jsonl", Path("outputs/dpo_trajectories.jsonl"))]
+        checks.extend((comparison/name, archive/name) for name in
+                      ("summary.csv", "runs.csv", "pooled.csv", "lambda_pareto.csv", "paired_effects.csv"))
+        live = Path(temp)/"live"
+        live.mkdir()
+        for pattern in ("*-draft.json","*-development.json","*-naive.json","*-cue.json","*-counterfactual.json"):
+            for receipt in Path("outputs/round3_live").glob(pattern):
+                copyfile(receipt, live/receipt.name)
+        experiment(3, live/"dpo_trajectories.jsonl", live/"lambda_pareto.csv", offline=True)
+        checks.extend((live/name, Path("outputs")/name) for name in
+                      ("runs.csv", "summary.csv", "lambda_pareto.csv", "dpo_trajectories.jsonl"))
+        for rebuilt, saved in checks:
+            if rebuilt.read_bytes() != saved.read_bytes():
+                raise ValueError(f"offline mismatch: {saved}")
+            print(f"byte-identical {saved}")
+    print("Verified historical exploratory outputs. Final holdout not evaluated.")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=int, default=3)
@@ -207,7 +243,13 @@ def main():
     parser.add_argument("--paired-source", type=Path, help="compare pooled gates and DPO anchors on an existing paired run")
     parser.add_argument("--output-dir", type=Path, help="fresh comparison directory, may contain matching GLM receipts")
     parser.add_argument("--anchor-policy", type=Path, help="local-only replay of an exported preference policy")
+    parser.add_argument("--verify-repro", action="store_true", help="offline byte comparison of the archived exploration")
     args = parser.parse_args()
+    if args.verify_repro:
+        from .release import DEFAULT_OUT, verify_final
+        if (DEFAULT_OUT/"blind_opened.json").exists():
+            return verify_final(Path("outputs/ledger_dev1"), DEFAULT_OUT)
+        return verify_repro()
     if args.anchor_policy and not args.paired_source:
         parser.error("--anchor-policy needs a source of existing drafts")
     if args.paired_source:

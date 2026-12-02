@@ -1,22 +1,18 @@
-# CUE risk agent
+# CUE-Agent · transaction fraud detection
 
-On 33 shared GLM drafts across 11 chronological fraud-detection tasks, retrieving locally executable plans from offline preference pairs reached **58.18% macro recall at 1% FPR**, versus **40.51%** for unconditional Naive RAG. The anchor policy consumed the draft tokens alone (1,702.5 per task), saving 554.4 tokens on average. It fit roughly three extra LightGBM models locally. Selecting only between the draft and the deterministic baseline already reached 41.52% recall.
+**The one-shot holdout did not pass all release criteria.** On 4,639 held-out Ethereum transactions (1,022 positives), CUE achieved macro AP **0.57185**, pooled AP **0.83406** and undefined eight-window macro recall at 1% FPR, using **75.1%** fewer online tokens than Naive RAG. The grid produced 3 distinct cost/AP points; 11 of 11 prices strictly dominated Naive on both AP metrics and tokens.
 
-The paid CUE gate groups drafts by their validation AP shortfall against a deterministic model. A paired whole-task bootstrap estimates the net gain in pooled AP at each token price. At the reference price it refined 14 of 33 drafts and reached 29.39% macro recall. The observed price grid had no paid CUE point dominating Naive RAG.
+Before each window, CUE estimates the incremental AP per token of a draft and revision against a local portfolio of historically preferred models. The local route makes zero model-service calls. All candidate recipes are available to every LLM arm.
 
-The macro AP advantage for anchors (0.45250 vs 0.28672) reversed on pooled AP after validation-negative rank calibration (0.23608 vs 0.31950). All comparisons reuse the previous study’s windows with 23 distinct held-out frauds. Future-window generalization remains unverified.
+| Policy | Macro AP | Pooled AP | Recall@1% FPR | Tokens/task |
+|---|---:|---:|---:|---:|
+| Deterministic Baseline | 0.48346 ± 0.00000 | 0.69014 ± 0.00000 | UNKNOWN | 0.0 ± 0.0 |
+| Base Agent | 0.51852 ± 0.01655 | 0.72987 ± 0.03741 | UNKNOWN | 253.8 ± 2.4 |
+| Naive RAG | 0.54392 ± 0.04217 | 0.79140 ± 0.04307 | UNKNOWN | 529.1 ± 4.1 |
+| CUE-Agent (chosen) | 0.57185 ± 0.00160 | 0.83406 ± 0.01474 | UNKNOWN | 132.0 ± 0.9 |
+| Rejected control | 0.51447 ± 0.00189 | 0.73957 ± 0.01325 | UNKNOWN | 132.0 ± 0.9 |
+| Unfiltered control | 0.49833 ± 0.02314 | 0.75459 ± 0.01151 | UNKNOWN | 132.0 ± 0.9 |
 
-A post-hoc negative control using the rejected sides with the same retrieval width reached 53.64% recall and 0.48996 macro AP. The preferred side helped observed recall, while the control had higher AP.
+Three independent GLM draws use the same eight chronological windows. Standard deviations measure sampling variation on this labeled case-control dataset. Generalization to card payments requires separate evidence.
 
-## Run
-
-Use the local virtual environment and the cached transaction file. Use a fresh output directory for each run.
-
-```sh
-.venv/bin/python -m pytest -q
-.venv/bin/python -m cue_agent --paired-source outputs/round2_run --output-dir outputs/new_comparison
-.venv/bin/python -m cue_agent --paired-source outputs/round2_run --anchor-policy outputs/round3/anchor_policy.json --output-dir outputs/new_local
-.venv/bin/python -m cue_agent --runs 3 --curve-out outputs/new_live/lambda_pareto.csv --export-dpo outputs/new_live/dpo_trajectories.jsonl
-```
-
-Local anchor replay uses only draft receipts, the exported policy and the dataset. Paid comparisons use the configured GLM service for missing branches. The default four-arm run uses the gap/pooled gate. Use `--legacy-gate` to reproduce the previous selector. [中文](README_CN.md) · [Results](RESULTS.md) · [Experiment report and research sources](AI_HANDOFF/02_REPORT.md)
+Run `.venv/bin/python -m cue_agent --verify-repro` from the project root with the cached transactions and receipts. [Results](RESULTS.md) · [Curve](docs/lambda_pareto.svg) · [中文](README_CN.md)
