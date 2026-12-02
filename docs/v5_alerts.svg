@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 278" role="img">
+<title>True and false alerts in flagged development windows</title>
+<rect width="650" height="278" fill="white"/>
+<g font-family="sans-serif" fill="#192c38">
+<text x="16" y="26" font-size="19">Alerts in flagged Mt. Gox windows</text>
+<text x="16" y="49" font-size="13">Development · mean of 3 runs · green: true alerts · orange: false alerts</text>
+<text x="16" y="88" font-size="14">Pure Local Ensemble</text>
+<rect x="172" y="76" width="83.95" height="12" fill="#137863"/>
+<text x="261.95" y="87" font-size="12">23.0</text>
+<rect x="172" y="92" width="142.35" height="12" fill="#b9531f"/>
+<text x="320.35" y="103" font-size="12">39.0</text>
+<text x="16" y="136" font-size="14">Simple Rule Router</text>
+<rect x="172" y="124" width="115.58" height="12" fill="#137863"/>
+<text x="293.58" y="135" font-size="12">31.7</text>
+<rect x="172" y="140" width="228.73" height="12" fill="#b9531f"/>
+<text x="406.73" y="151" font-size="12">62.7</text>
+<text x="16" y="184" font-size="14">Always-LLM</text>
+<rect x="172" y="172" width="149.65" height="12" fill="#137863"/>
+<text x="327.65" y="183" font-size="12">41.0</text>
+<rect x="172" y="188" width="305.38" height="12" fill="#b9531f"/>
+<text x="483.38" y="199" font-size="12">83.7</text>
+<text x="16" y="232" font-size="14">CUE-Router</text>
+<rect x="172" y="220" width="119.23" height="12" fill="#137863"/>
+<text x="297.23" y="231" font-size="12">32.7</text>
+<rect x="172" y="236" width="246.98" height="12" fill="#b9531f"/>
+<text x="424.98" y="247" font-size="12">67.7</text>
+</g></svg>

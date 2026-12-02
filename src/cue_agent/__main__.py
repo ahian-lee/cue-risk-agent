@@ -248,7 +248,10 @@ def main():
     if args.verify_repro:
         from .release import DEFAULT_OUT, verify_final
         if (DEFAULT_OUT/"blind_opened.json").exists():
-            return verify_final(Path("outputs/ledger_dev1"), DEFAULT_OUT)
+            verify_final(Path("outputs/ledger_dev1"), DEFAULT_OUT)
+            from .drift_report import verify_publication
+            verify_publication()
+            return
         return verify_repro()
     if args.anchor_policy and not args.paired_source:
         parser.error("--anchor-policy needs a source of existing drafts")
