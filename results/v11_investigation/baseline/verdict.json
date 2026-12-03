@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "main": false,
+    "cost": true,
+    "staircase": true,
+    "monotone": true,
+    "dominance": true,
+    "direction": true,
+    "paired_direction": false,
+    "sample_support": true
+  },
+  "lower": {
+    "rejected": -0.01291269926961814,
+    "unfiltered": 0.0002860127781601912
+  },
+  "positives": 1022,
+  "transactions": 4639,
+  "window_cases": [
+    368,
+    384,
+    235,
+    29,
+    2,
+    4,
+    0,
+    0
+  ]
+}

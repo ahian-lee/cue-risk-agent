@@ -1,0 +1,18 @@
+{
+  "ethereum": {
+    "protocol": true,
+    "restraint": true,
+    "proposal_improved": false,
+    "ap_improved": true,
+    "clear_macro_improvement": false,
+    "gox_noninferiority": false
+  },
+  "gox": {
+    "protocol": true,
+    "restraint": true,
+    "proposal_improved": true,
+    "ap_improved": false,
+    "clear_macro_improvement": false,
+    "gox_noninferiority": false
+  }
+}

@@ -1,5 +1,9 @@
 # CUE-Agent：面向时序交易风控的反事实经验门控与按需适配系统
 
+[Qwen3-8B 三步调查 Agent 的 SFT 验收](docs/investigator_results.md)
+
+[同预算对照、标签延迟和冻结偏好策略的前向评估](docs/v10_development_results.md)
+
 [English](README.md) · [完整实验结果](RESULTS.md) · [在线评估协议](docs/v5_protocol.md)
 
 时序交易风控面临两难：纯静态本地树模型在欺诈分布演化下容易出现召回退化或误报激增；而每个时间窗无条件调用大模型（`Naive RAG` / `Always-LLM`）又会引入高昂请求延迟、Token 成本与负迁移风险。

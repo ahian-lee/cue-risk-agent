@@ -1,5 +1,9 @@
 # CUE-Agent: Counterfactual Utility Gating & On-Demand Adaptation for Temporal Fraud Risk
 
+[Qwen3-8B three-step investigator: Base vs SFT](docs/investigator_results.md)
+
+[Development controls, label delay and frozen preference policies](docs/v10_development_results.md)
+
 [中文主页](README_CN.md) · [Full Results](RESULTS.md) · [Online Protocol](docs/v5_protocol.md)
 
 Temporal fraud and wash-trade detection faces a production trade-off: static local tree ensembles degrade or spike false positives under distribution shift, whereas unconditional per-window LLM prompting (`Naive RAG` / `Always-LLM`) incurs unnecessary latency, token cost, and negative transfer.

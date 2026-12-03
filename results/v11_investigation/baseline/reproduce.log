@@ -1,0 +1,26 @@
+train 8627 positive 789
+val 975 positive 800
+history 1113 positive 822
+fit 1391 positive 998
+cal 1810 positive 567
+train 8627 positive 789
+val 975 positive 800
+history 1113 positive 822
+fit 1391 positive 998
+cal 1810 positive 567
+byte-identical runs.csv
+byte-identical summary.csv
+byte-identical control.csv
+byte-identical lambda_pareto.csv
+byte-identical lambda_pareto.svg
+byte-identical routing.jsonl
+byte-identical verdict.json
+byte-identical published main table, controls, curve, figure and DPO
+byte-identical V5 development runs and summary
+byte-identical V5 development runs and summary
+byte-identical V5 development runs and summary
+byte-identical V5 development runs and summary
+byte-identical V5 development runs and summary
+byte-identical V5 development runs and summary
+byte-identical V5 development runs and summary
+verified public V5 development tables and figure from four-arm receipts

@@ -1,0 +1,2 @@
+{'train': 147, 'val': 39} evaluation cases 48
+Exact replay: 96 paired-arm case records, 284 actions, inputs, tool results, scores and alerts

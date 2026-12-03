@@ -1,0 +1,7 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "capacity_GiB": 23.64288330078125,
+  "peak_GiB": 13.14648723602295,
+  "seconds": 1.0564550639828667,
+  "real_tokens_per_s": 1405.6442631847551
+}

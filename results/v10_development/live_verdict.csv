@@ -1,0 +1,3 @@
+version,all_ap,all_recall,all_fpr,high_ap,high_recall,high_fpr,requests_vs_rule,half_requests,half_latency_ms
+v5_market_feedback,False,True,False,False,False,False,True,True,True
+v5_market_robust,False,False,True,True,False,False,True,True,True

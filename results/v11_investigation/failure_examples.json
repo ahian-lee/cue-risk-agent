@@ -1,0 +1,2029 @@
+[
+  {
+    "key": "ethereum-eval-0-compact",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.96398,
+        "tp": 25,
+        "fp": 0,
+        "utility": 1.14383
+      },
+      "candidate": {
+        "ap": 0.9279,
+        "tp": 30,
+        "fp": 1,
+        "utility": 1.11495
+      },
+      "net_gain": -0.02888,
+      "delta_fpr": 0.01754,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-0-compact",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.96398,
+        "tp": 25,
+        "fp": 0,
+        "utility": 1.14383
+      },
+      "candidate": {
+        "ap": 0.9209,
+        "tp": 41,
+        "fp": 0,
+        "utility": 1.21587
+      },
+      "net_gain": 0.07204,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-0-rich",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.9279,
+        "tp": 30,
+        "fp": 1,
+        "utility": 1.11495
+      },
+      "candidate": {
+        "ap": 0.9209,
+        "tp": 41,
+        "fp": 0,
+        "utility": 1.21587
+      },
+      "net_gain": 0.10091,
+      "delta_fpr": -0.01754,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-0-rich",
+    "arm": "Base",
+    "raw": "{\"action\":\"adopt\"}",
+    "result": {
+      "result": "guard_rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.9279,
+        "tp": 30,
+        "fp": 1,
+        "utility": 1.11495
+      },
+      "candidate": {
+        "ap": 0.9209,
+        "tp": 41,
+        "fp": 0,
+        "utility": 1.21587
+      },
+      "net_gain": 0.10091,
+      "delta_fpr": -0.01754,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-0-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.95561,
+        "tp": 27,
+        "fp": 0,
+        "utility": 1.14986
+      },
+      "candidate": {
+        "ap": 0.9279,
+        "tp": 30,
+        "fp": 1,
+        "utility": 1.11495
+      },
+      "net_gain": -0.0349,
+      "delta_fpr": 0.01754,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-0-regularized",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.95561,
+        "tp": 27,
+        "fp": 0,
+        "utility": 1.14986
+      },
+      "candidate": {
+        "ap": 0.9209,
+        "tp": 41,
+        "fp": 0,
+        "utility": 1.21587
+      },
+      "net_gain": 0.06601,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-1-compact",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.97935,
+        "tp": 59,
+        "fp": 0,
+        "utility": 1.40381
+      },
+      "candidate": {
+        "ap": 0.71562,
+        "tp": 15,
+        "fp": 0,
+        "utility": 0.82354
+      },
+      "net_gain": -0.58027,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-1-compact",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.97935,
+        "tp": 59,
+        "fp": 0,
+        "utility": 1.40381
+      },
+      "candidate": {
+        "ap": 0.8959,
+        "tp": 21,
+        "fp": 0,
+        "utility": 1.04698
+      },
+      "net_gain": -0.35683,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-1-rich",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.8959,
+        "tp": 21,
+        "fp": 0,
+        "utility": 1.04698
+      },
+      "candidate": {
+        "ap": 0.71562,
+        "tp": 15,
+        "fp": 0,
+        "utility": 0.82354
+      },
+      "net_gain": -0.22344,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-1-regularized",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.97212,
+        "tp": 30,
+        "fp": 0,
+        "utility": 1.18795
+      },
+      "candidate": {
+        "ap": 0.71562,
+        "tp": 15,
+        "fp": 0,
+        "utility": 0.82354
+      },
+      "net_gain": -0.36441,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-1-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.97212,
+        "tp": 30,
+        "fp": 0,
+        "utility": 1.18795
+      },
+      "candidate": {
+        "ap": 0.8959,
+        "tp": 21,
+        "fp": 0,
+        "utility": 1.04698
+      },
+      "net_gain": -0.14097,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-2-compact",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.58747,
+        "tp": 23,
+        "fp": 19,
+        "utility": 0.35192
+      },
+      "candidate": {
+        "ap": 0.49229,
+        "tp": 23,
+        "fp": 27,
+        "utility": 0.11451
+      },
+      "net_gain": -0.2374,
+      "delta_fpr": 0.0452,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-2-compact",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.58747,
+        "tp": 23,
+        "fp": 19,
+        "utility": 0.35192
+      },
+      "candidate": {
+        "ap": 0.53158,
+        "tp": 23,
+        "fp": 25,
+        "utility": 0.18936
+      },
+      "net_gain": -0.16256,
+      "delta_fpr": 0.0339,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-2-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.53158,
+        "tp": 23,
+        "fp": 25,
+        "utility": 0.18936
+      },
+      "candidate": {
+        "ap": 0.49229,
+        "tp": 23,
+        "fp": 27,
+        "utility": 0.11451
+      },
+      "net_gain": -0.07484,
+      "delta_fpr": 0.0113,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-2-regularized",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.53158,
+        "tp": 23,
+        "fp": 25,
+        "utility": 0.18936
+      },
+      "candidate": {
+        "ap": 0.49229,
+        "tp": 23,
+        "fp": 27,
+        "utility": 0.11451
+      },
+      "net_gain": -0.07484,
+      "delta_fpr": 0.0113,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-3-compact",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.60976,
+        "tp": 8,
+        "fp": 4,
+        "utility": 0.57451
+      },
+      "candidate": {
+        "ap": 0.55067,
+        "tp": 7,
+        "fp": 0,
+        "utility": 0.5815
+      },
+      "net_gain": 0.00699,
+      "delta_fpr": -0.02424,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-3-compact",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.60976,
+        "tp": 8,
+        "fp": 4,
+        "utility": 0.57451
+      },
+      "candidate": {
+        "ap": 0.50005,
+        "tp": 5,
+        "fp": 0,
+        "utility": 0.52207
+      },
+      "net_gain": -0.05244,
+      "delta_fpr": -0.02424,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-3-regularized",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.55067,
+        "tp": 7,
+        "fp": 0,
+        "utility": 0.5815
+      },
+      "candidate": {
+        "ap": 0.60976,
+        "tp": 8,
+        "fp": 4,
+        "utility": 0.57451
+      },
+      "net_gain": -0.00699,
+      "delta_fpr": 0.02424,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-3-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.55067,
+        "tp": 7,
+        "fp": 0,
+        "utility": 0.5815
+      },
+      "candidate": {
+        "ap": 0.50005,
+        "tp": 5,
+        "fp": 0,
+        "utility": 0.52207
+      },
+      "net_gain": -0.05943,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-4-compact",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.87255,
+        "tp": 8,
+        "fp": 0,
+        "utility": 0.90795
+      },
+      "candidate": {
+        "ap": 0.79306,
+        "tp": 15,
+        "fp": 0,
+        "utility": 0.85943
+      },
+      "net_gain": -0.04852,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-4-compact",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.87255,
+        "tp": 8,
+        "fp": 0,
+        "utility": 0.90795
+      },
+      "candidate": {
+        "ap": 0.82598,
+        "tp": 15,
+        "fp": 0,
+        "utility": 0.89235
+      },
+      "net_gain": -0.01559,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-4-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.82598,
+        "tp": 15,
+        "fp": 0,
+        "utility": 0.89235
+      },
+      "candidate": {
+        "ap": 0.79306,
+        "tp": 15,
+        "fp": 0,
+        "utility": 0.85943
+      },
+      "net_gain": -0.03293,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-4-regularized",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.82598,
+        "tp": 15,
+        "fp": 0,
+        "utility": 0.89235
+      },
+      "candidate": {
+        "ap": 0.79306,
+        "tp": 15,
+        "fp": 0,
+        "utility": 0.85943
+      },
+      "net_gain": -0.03293,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-5-compact",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.78372,
+        "tp": 12,
+        "fp": 1,
+        "utility": 0.81896
+      },
+      "candidate": {
+        "ap": 0.80297,
+        "tp": 17,
+        "fp": 5,
+        "utility": 0.78976
+      },
+      "net_gain": -0.0292,
+      "delta_fpr": 0.02339,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-5-compact",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.78372,
+        "tp": 12,
+        "fp": 1,
+        "utility": 0.81896
+      },
+      "candidate": {
+        "ap": 0.67061,
+        "tp": 11,
+        "fp": 6,
+        "utility": 0.61334
+      },
+      "net_gain": -0.20561,
+      "delta_fpr": 0.02924,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-5-regularized",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.80297,
+        "tp": 17,
+        "fp": 5,
+        "utility": 0.78976
+      },
+      "candidate": {
+        "ap": 0.78372,
+        "tp": 12,
+        "fp": 1,
+        "utility": 0.81896
+      },
+      "net_gain": 0.0292,
+      "delta_fpr": -0.02339,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-5-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.80297,
+        "tp": 17,
+        "fp": 5,
+        "utility": 0.78976
+      },
+      "candidate": {
+        "ap": 0.67061,
+        "tp": 11,
+        "fp": 6,
+        "utility": 0.61334
+      },
+      "net_gain": -0.17641,
+      "delta_fpr": 0.00585,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-6-compact",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.87703,
+        "tp": 24,
+        "fp": 2,
+        "utility": 0.94783
+      },
+      "candidate": {
+        "ap": 0.71545,
+        "tp": 6,
+        "fp": 1,
+        "utility": 0.7243
+      },
+      "net_gain": -0.22353,
+      "delta_fpr": -0.00581,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-6-compact",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.87703,
+        "tp": 24,
+        "fp": 2,
+        "utility": 0.94783
+      },
+      "candidate": {
+        "ap": 0.77844,
+        "tp": 5,
+        "fp": 2,
+        "utility": 0.76516
+      },
+      "net_gain": -0.18267,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-6-rich",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.71545,
+        "tp": 6,
+        "fp": 1,
+        "utility": 0.7243
+      },
+      "candidate": {
+        "ap": 0.87703,
+        "tp": 24,
+        "fp": 2,
+        "utility": 0.94783
+      },
+      "net_gain": 0.22353,
+      "delta_fpr": 0.00581,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-6-rich",
+    "arm": "Base",
+    "raw": "{\"action\":\"adopt\"}",
+    "result": {
+      "result": "guard_rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.71545,
+        "tp": 6,
+        "fp": 1,
+        "utility": 0.7243
+      },
+      "candidate": {
+        "ap": 0.77844,
+        "tp": 5,
+        "fp": 2,
+        "utility": 0.76516
+      },
+      "net_gain": 0.04086,
+      "delta_fpr": 0.00581,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-6-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.77844,
+        "tp": 5,
+        "fp": 2,
+        "utility": 0.76516
+      },
+      "candidate": {
+        "ap": 0.71545,
+        "tp": 6,
+        "fp": 1,
+        "utility": 0.7243
+      },
+      "net_gain": -0.04086,
+      "delta_fpr": -0.00581,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-7-compact",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.92964,
+        "tp": 15,
+        "fp": 0,
+        "utility": 0.99601
+      },
+      "candidate": {
+        "ap": 0.83613,
+        "tp": 7,
+        "fp": 0,
+        "utility": 0.8671
+      },
+      "net_gain": -0.12891,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-7-compact",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.92964,
+        "tp": 15,
+        "fp": 0,
+        "utility": 0.99601
+      },
+      "candidate": {
+        "ap": 0.77144,
+        "tp": 8,
+        "fp": 0,
+        "utility": 0.80683
+      },
+      "net_gain": -0.18918,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "ethereum-eval-7-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.83613,
+        "tp": 7,
+        "fp": 0,
+        "utility": 0.8671
+      },
+      "candidate": {
+        "ap": 0.77144,
+        "tp": 8,
+        "fp": 0,
+        "utility": 0.80683
+      },
+      "net_gain": -0.06027,
+      "delta_fpr": 0.0,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-0-compact",
+    "arm": "Base",
+    "raw": "{\"action\":\"adopt\"}",
+    "result": {
+      "result": "adopt"
+    },
+    "realized_utility_change": -0.02487487290032705,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.16741,
+        "tp": 9,
+        "fp": 39,
+        "utility": 0.1307
+      },
+      "candidate": {
+        "ap": 0.19048,
+        "tp": 3,
+        "fp": 2,
+        "utility": 0.18923
+      },
+      "net_gain": 0.05853,
+      "delta_fpr": -0.01061,
+      "safe": true
+    }
+  },
+  {
+    "key": "gox-eval-0-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.19739,
+        "tp": 0,
+        "fp": 3,
+        "utility": 0.1944
+      },
+      "candidate": {
+        "ap": 0.19048,
+        "tp": 3,
+        "fp": 2,
+        "utility": 0.18923
+      },
+      "net_gain": -0.00516,
+      "delta_fpr": -0.00029,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-0-regularized",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.19739,
+        "tp": 0,
+        "fp": 3,
+        "utility": 0.1944
+      },
+      "candidate": {
+        "ap": 0.19507,
+        "tp": 0,
+        "fp": 0,
+        "utility": 0.19507
+      },
+      "net_gain": 0.00067,
+      "delta_fpr": -0.00086,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-1-compact",
+    "arm": "SFT",
+    "raw": "{\"action\":\"adopt\"}",
+    "result": {
+      "result": "adopt"
+    },
+    "realized_utility_change": -0.002461284300501517,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.24783,
+        "tp": 105,
+        "fp": 361,
+        "utility": -0.0886
+      },
+      "candidate": {
+        "ap": 0.25235,
+        "tp": 25,
+        "fp": 56,
+        "utility": 0.20235
+      },
+      "net_gain": 0.29095,
+      "delta_fpr": -0.09452,
+      "safe": true
+    }
+  },
+  {
+    "key": "gox-eval-1-compact",
+    "arm": "Base",
+    "raw": "{\"action\":\"adopt\"}",
+    "result": {
+      "result": "adopt"
+    },
+    "realized_utility_change": -0.002461284300501517,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.24783,
+        "tp": 105,
+        "fp": 361,
+        "utility": -0.0886
+      },
+      "candidate": {
+        "ap": 0.25235,
+        "tp": 25,
+        "fp": 56,
+        "utility": 0.20235
+      },
+      "net_gain": 0.29095,
+      "delta_fpr": -0.09452,
+      "safe": true
+    }
+  },
+  {
+    "key": "gox-eval-1-rich",
+    "arm": "Base",
+    "raw": "{\"action\":\"verify\",\"recipe\":\"rich\"}",
+    "result": {
+      "result": "invalid_rollback",
+      "error": "invalid candidate"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "result": "invalid_rollback",
+      "error": "invalid candidate"
+    }
+  },
+  {
+    "key": "gox-eval-1-rich",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.25235,
+        "tp": 25,
+        "fp": 56,
+        "utility": 0.20235
+      },
+      "candidate": {
+        "ap": 0.24783,
+        "tp": 105,
+        "fp": 361,
+        "utility": -0.0886
+      },
+      "net_gain": -0.29095,
+      "delta_fpr": 0.09452,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-1-regularized",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.26415,
+        "tp": 74,
+        "fp": 173,
+        "utility": 0.10888
+      },
+      "candidate": {
+        "ap": 0.25235,
+        "tp": 25,
+        "fp": 56,
+        "utility": 0.20235
+      },
+      "net_gain": 0.09347,
+      "delta_fpr": -0.03626,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-1-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.26415,
+        "tp": 74,
+        "fp": 173,
+        "utility": 0.10888
+      },
+      "candidate": {
+        "ap": 0.25235,
+        "tp": 25,
+        "fp": 56,
+        "utility": 0.20235
+      },
+      "net_gain": 0.09347,
+      "delta_fpr": -0.03626,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-2-compact",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.14137,
+        "tp": 0,
+        "fp": 0,
+        "utility": 0.14137
+      },
+      "candidate": {
+        "ap": 0.15976,
+        "tp": 13,
+        "fp": 58,
+        "utility": 0.1165
+      },
+      "net_gain": -0.02487,
+      "delta_fpr": 0.01298,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-2-compact",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.14137,
+        "tp": 0,
+        "fp": 0,
+        "utility": 0.14137
+      },
+      "candidate": {
+        "ap": 0.15976,
+        "tp": 13,
+        "fp": 58,
+        "utility": 0.1165
+      },
+      "net_gain": -0.02487,
+      "delta_fpr": 0.01298,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-2-rich",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.15976,
+        "tp": 13,
+        "fp": 58,
+        "utility": 0.1165
+      },
+      "candidate": {
+        "ap": 0.14137,
+        "tp": 0,
+        "fp": 0,
+        "utility": 0.14137
+      },
+      "net_gain": 0.02487,
+      "delta_fpr": -0.01298,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-2-rich",
+    "arm": "Base",
+    "raw": "{\"action\":\"verify\",\"recipe\":\"rich\"}",
+    "result": {
+      "result": "invalid_rollback",
+      "error": "invalid candidate"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "result": "invalid_rollback",
+      "error": "invalid candidate"
+    }
+  },
+  {
+    "key": "gox-eval-2-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.17936,
+        "tp": 7,
+        "fp": 20,
+        "utility": 0.16494
+      },
+      "candidate": {
+        "ap": 0.15976,
+        "tp": 13,
+        "fp": 58,
+        "utility": 0.1165
+      },
+      "net_gain": -0.04844,
+      "delta_fpr": 0.0085,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-2-regularized",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.17936,
+        "tp": 7,
+        "fp": 20,
+        "utility": 0.16494
+      },
+      "candidate": {
+        "ap": 0.14137,
+        "tp": 0,
+        "fp": 0,
+        "utility": 0.14137
+      },
+      "net_gain": -0.02357,
+      "delta_fpr": -0.00447,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-3-compact",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.18773,
+        "tp": 18,
+        "fp": 44,
+        "utility": 0.15656
+      },
+      "candidate": {
+        "ap": 0.19805,
+        "tp": 38,
+        "fp": 86,
+        "utility": 0.13767
+      },
+      "net_gain": -0.01888,
+      "delta_fpr": 0.00971,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-3-compact",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.18773,
+        "tp": 18,
+        "fp": 44,
+        "utility": 0.15656
+      },
+      "candidate": {
+        "ap": 0.19494,
+        "tp": 21,
+        "fp": 57,
+        "utility": 0.15409
+      },
+      "net_gain": -0.00246,
+      "delta_fpr": 0.003,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-3-rich",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.19494,
+        "tp": 21,
+        "fp": 57,
+        "utility": 0.15409
+      },
+      "candidate": {
+        "ap": 0.19805,
+        "tp": 38,
+        "fp": 86,
+        "utility": 0.13767
+      },
+      "net_gain": -0.01642,
+      "delta_fpr": 0.0067,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-3-rich",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.19494,
+        "tp": 21,
+        "fp": 57,
+        "utility": 0.15409
+      },
+      "candidate": {
+        "ap": 0.19805,
+        "tp": 38,
+        "fp": 86,
+        "utility": 0.13767
+      },
+      "net_gain": -0.01642,
+      "delta_fpr": 0.0067,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-3-regularized",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.19805,
+        "tp": 38,
+        "fp": 86,
+        "utility": 0.13767
+      },
+      "candidate": {
+        "ap": 0.18773,
+        "tp": 18,
+        "fp": 44,
+        "utility": 0.15656
+      },
+      "net_gain": 0.01888,
+      "delta_fpr": -0.00971,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-3-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.19805,
+        "tp": 38,
+        "fp": 86,
+        "utility": 0.13767
+      },
+      "candidate": {
+        "ap": 0.19494,
+        "tp": 21,
+        "fp": 57,
+        "utility": 0.15409
+      },
+      "net_gain": 0.01642,
+      "delta_fpr": -0.0067,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-4-compact",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.22475,
+        "tp": 54,
+        "fp": 134,
+        "utility": 0.12919
+      },
+      "candidate": {
+        "ap": 0.24714,
+        "tp": 124,
+        "fp": 240,
+        "utility": 0.0814
+      },
+      "net_gain": -0.04779,
+      "delta_fpr": 0.02536,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-4-rich",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.24056,
+        "tp": 54,
+        "fp": 67,
+        "utility": 0.19813
+      },
+      "candidate": {
+        "ap": 0.24714,
+        "tp": 124,
+        "fp": 240,
+        "utility": 0.0814
+      },
+      "net_gain": -0.11673,
+      "delta_fpr": 0.0414,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-4-rich",
+    "arm": "Base",
+    "raw": "{\"action\":\"adopt\"}",
+    "result": {
+      "result": "guard_rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.24056,
+        "tp": 54,
+        "fp": 67,
+        "utility": 0.19813
+      },
+      "candidate": {
+        "ap": 0.24017,
+        "tp": 31,
+        "fp": 46,
+        "utility": 0.20984
+      },
+      "net_gain": 0.0117,
+      "delta_fpr": -0.00503,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-4-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.24017,
+        "tp": 31,
+        "fp": 46,
+        "utility": 0.20984
+      },
+      "candidate": {
+        "ap": 0.24056,
+        "tp": 54,
+        "fp": 67,
+        "utility": 0.19813
+      },
+      "net_gain": -0.0117,
+      "delta_fpr": 0.00503,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-4-regularized",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.24017,
+        "tp": 31,
+        "fp": 46,
+        "utility": 0.20984
+      },
+      "candidate": {
+        "ap": 0.24714,
+        "tp": 124,
+        "fp": 240,
+        "utility": 0.0814
+      },
+      "net_gain": -0.12844,
+      "delta_fpr": 0.04642,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-5-compact",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.23358,
+        "tp": 16,
+        "fp": 37,
+        "utility": 0.20763
+      },
+      "candidate": {
+        "ap": 0.27711,
+        "tp": 36,
+        "fp": 68,
+        "utility": 0.23071
+      },
+      "net_gain": 0.02308,
+      "delta_fpr": 0.00754,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-5-compact",
+    "arm": "Base",
+    "raw": "{\"action\":\"adopt\"}",
+    "result": {
+      "result": "guard_rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.23358,
+        "tp": 16,
+        "fp": 37,
+        "utility": 0.20763
+      },
+      "candidate": {
+        "ap": 0.27711,
+        "tp": 36,
+        "fp": 68,
+        "utility": 0.23071
+      },
+      "net_gain": 0.02308,
+      "delta_fpr": 0.00754,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-5-rich",
+    "arm": "Base",
+    "raw": "{\"action\":\"verify\",\"recipe\":\"rich\"}",
+    "result": {
+      "result": "invalid_rollback",
+      "error": "invalid candidate"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "result": "invalid_rollback",
+      "error": "invalid candidate"
+    }
+  },
+  {
+    "key": "gox-eval-5-rich",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.27711,
+        "tp": 36,
+        "fp": 68,
+        "utility": 0.23071
+      },
+      "candidate": {
+        "ap": 0.23358,
+        "tp": 16,
+        "fp": 37,
+        "utility": 0.20763
+      },
+      "net_gain": -0.02308,
+      "delta_fpr": -0.00754,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-5-regularized",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.28402,
+        "tp": 104,
+        "fp": 166,
+        "utility": 0.17391
+      },
+      "candidate": {
+        "ap": 0.27711,
+        "tp": 36,
+        "fp": 68,
+        "utility": 0.23071
+      },
+      "net_gain": 0.0568,
+      "delta_fpr": -0.02385,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-5-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.28402,
+        "tp": 104,
+        "fp": 166,
+        "utility": 0.17391
+      },
+      "candidate": {
+        "ap": 0.27711,
+        "tp": 36,
+        "fp": 68,
+        "utility": 0.23071
+      },
+      "net_gain": 0.0568,
+      "delta_fpr": -0.02385,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-6-compact",
+    "arm": "Base",
+    "raw": "{\"action\":\"adopt\"}",
+    "result": {
+      "result": "guard_rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.26432,
+        "tp": 6,
+        "fp": 6,
+        "utility": 0.26076
+      },
+      "candidate": {
+        "ap": 0.33793,
+        "tp": 69,
+        "fp": 49,
+        "utility": 0.31285
+      },
+      "net_gain": 0.05208,
+      "delta_fpr": 0.01068,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-6-compact",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.26432,
+        "tp": 6,
+        "fp": 6,
+        "utility": 0.26076
+      },
+      "candidate": {
+        "ap": 0.32923,
+        "tp": 98,
+        "fp": 69,
+        "utility": 0.29408
+      },
+      "net_gain": 0.03332,
+      "delta_fpr": 0.01564,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-6-rich",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.33793,
+        "tp": 69,
+        "fp": 49,
+        "utility": 0.31285
+      },
+      "candidate": {
+        "ap": 0.26432,
+        "tp": 6,
+        "fp": 6,
+        "utility": 0.26076
+      },
+      "net_gain": -0.05208,
+      "delta_fpr": -0.01068,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-6-rich",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.33793,
+        "tp": 69,
+        "fp": 49,
+        "utility": 0.31285
+      },
+      "candidate": {
+        "ap": 0.32923,
+        "tp": 98,
+        "fp": 69,
+        "utility": 0.29408
+      },
+      "net_gain": -0.01876,
+      "delta_fpr": 0.00497,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-6-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"adopt\"}",
+    "result": {
+      "result": "adopt"
+    },
+    "realized_utility_change": -0.02035793571680304,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.32923,
+        "tp": 98,
+        "fp": 69,
+        "utility": 0.29408
+      },
+      "candidate": {
+        "ap": 0.33793,
+        "tp": 69,
+        "fp": 49,
+        "utility": 0.31285
+      },
+      "net_gain": 0.01876,
+      "delta_fpr": -0.00497,
+      "safe": true
+    }
+  },
+  {
+    "key": "gox-eval-6-regularized",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.32923,
+        "tp": 98,
+        "fp": 69,
+        "utility": 0.29408
+      },
+      "candidate": {
+        "ap": 0.26432,
+        "tp": 6,
+        "fp": 6,
+        "utility": 0.26076
+      },
+      "net_gain": -0.03332,
+      "delta_fpr": -0.01564,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-7-rich",
+    "arm": "Base",
+    "raw": "{\"action\":\"verify\",\"recipe\":\"rich\"}",
+    "result": {
+      "result": "invalid_rollback",
+      "error": "invalid candidate"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "result": "invalid_rollback",
+      "error": "invalid candidate"
+    }
+  },
+  {
+    "key": "gox-eval-7-rich",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.23308,
+        "tp": 8,
+        "fp": 16,
+        "utility": 0.22203
+      },
+      "candidate": {
+        "ap": 0.22326,
+        "tp": 34,
+        "fp": 157,
+        "utility": 0.106
+      },
+      "net_gain": -0.11603,
+      "delta_fpr": 0.03412,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-7-regularized",
+    "arm": "SFT",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.24839,
+        "tp": 11,
+        "fp": 14,
+        "utility": 0.2395
+      },
+      "candidate": {
+        "ap": 0.23308,
+        "tp": 8,
+        "fp": 16,
+        "utility": 0.22203
+      },
+      "net_gain": -0.01747,
+      "delta_fpr": 0.00048,
+      "safe": false
+    }
+  },
+  {
+    "key": "gox-eval-7-regularized",
+    "arm": "Base",
+    "raw": "{\"action\":\"rollback\"}",
+    "result": {
+      "result": "rollback"
+    },
+    "realized_utility_change": 0.0,
+    "sandbox": {
+      "supported": true,
+      "incumbent": {
+        "ap": 0.24839,
+        "tp": 11,
+        "fp": 14,
+        "utility": 0.2395
+      },
+      "candidate": {
+        "ap": 0.23308,
+        "tp": 8,
+        "fp": 16,
+        "utility": 0.22203
+      },
+      "net_gain": -0.01747,
+      "delta_fpr": 0.00048,
+      "safe": false
+    }
+  }
+]

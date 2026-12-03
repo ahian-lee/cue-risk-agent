@@ -55,7 +55,7 @@ def trade_cases(df):
     return edges
 
 
-def specscores(plan,x,y,train_stop,begin,end):
+def spec_predictor(plan,x,y,train_stop):
     base=["size","rounded","sin","cos"]
     if 'repeat_gap' in x:
         base+=['repeat_gap','repeat_count','buyer_all_btc_sum10','seller_all_btc_sum10','price_deviation10']
@@ -69,8 +69,11 @@ def specscores(plan,x,y,train_stop,begin,end):
     ops=plan['ops']
     if not isinstance(ops,list) or not 1<=len(ops)<=4:raise ValueError('ops')
     start=int((1-history)*train_stop)
-    predict=model_predict(x,y,start,train_stop,base,plan['leaves'],plan['child'],plan['trees'],ops)
-    return predict(begin,end)
+    return model_predict(x,y,start,train_stop,base,plan['leaves'],plan['child'],plan['trees'],ops)
+
+
+def specscores(plan,x,y,train_stop,begin,end):
+    return spec_predictor(plan,x,y,train_stop)(begin,end)
 
 
 def local_models(x,y,train_end):
@@ -82,7 +85,7 @@ def local_models(x,y,train_end):
             model_predict(x,y,0,train_end,base+['count900','dev900'],15,40,100)]
 
 
-def trade_experiment(df,out,runs=3,*,rich=False,micro=False,marginal=False):
+def trade_experiment(df,out,runs=3,*,rich=False,micro=False,marginal=False,revision=None):
     import json
     from pathlib import Path
     from time import perf_counter
@@ -91,6 +94,8 @@ def trade_experiment(df,out,runs=3,*,rich=False,micro=False,marginal=False):
     from .drift import learn
     from .online import serve
     from .reuse import quality
+    from .refresh_feedback import feedback, guard_quality
+    guard = guard_quality if revision == "robust" else quality
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
     x=history_features(df) if rich else frame_features(df)
     if micro:
@@ -125,6 +130,9 @@ def trade_experiment(df,out,runs=3,*,rich=False,micro=False,marginal=False):
                 'Operations are gap, difference, product. Fields '+','.join(x.columns)+'. Count and amount deviation '
                 'features use only previous seconds. Optimize AP and recall at one percent historical FPR. '
                 'Previous model disagreement and drift: '+str(inputs)+'. Return only the object.')
+        if revision:
+            prior_score=np.mean([m(gu,h) for m in local],axis=0)
+            prompt+=feedback(x.iloc[gu:h],y[gu:h],prior_score)
         for run in range(1 if phase=='fit' else runs):
             for arm in (('always',) if phase=='fit' else ('local','rule','always','cue')):
                 start=perf_counter()
@@ -132,22 +140,22 @@ def trade_experiment(df,out,runs=3,*,rich=False,micro=False,marginal=False):
                 index=a-gu;split=h-gu
                 frozen=(ref_scores[index:],threshold(y[h:a],ref_scores[split:index]))
                 def decide():
-                    if arm=='cue':return routers[run].sent < (3 if marginal else 4) and routers[run].predict([context])[0]>0
+                    if arm=='cue':return routers[run].sent < (2 if revision else 3 if marginal else 4) and routers[run].predict([context])[0]>0
                     return arm=='always' or (arm=='rule' and flags.any())
                 cache=caches.get((phase,run,arm))
                 def assess(spec):
                     pred=specscores(spec,x,y,train_stop,gu,b)
                     weights=(.25,.5,.75,1.) if rich else (.5,)
-                    weight=max(weights,key=lambda w:quality(y[gu:h],(1-w)*ref_scores[:split]+w*pred[:split]))
+                    weight=max(weights,key=lambda w:guard(y[gu:h],(1-w)*ref_scores[:split]+w*pred[:split]))
                     vals=(1-weight)*ref_scores+weight*pred
-                    return (vals[index:],threshold(y[h:a],vals[split:index])),quality(y[gu:h],vals[:split])
-                best,utility=frozen,quality(y[gu:h],ref_scores[:split])
+                    return (vals[index:],threshold(y[h:a],vals[split:index])),guard(y[gu:h],vals[:split])
+                best,utility=frozen,guard(y[gu:h],ref_scores[:split])
                 if cache:
                     trial,q=assess(cache)
                     if q>utility:best,utility=trial,q
                 context = inputs
                 if marginal:
-                    local_utility = quality(y[gu:h], ref_scores[:split])
+                    local_utility = guard(y[gu:h], ref_scores[:split])
                     context = [*inputs, utility - local_utility, local_utility]
                 def adapt(spec,_):
                     trial,q=assess(spec)
@@ -219,8 +227,9 @@ def main():
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--micro", action="store_true", help="use stronger local models for all four arms")
     parser.add_argument("--marginal", action="store_true", help="estimate the incremental utility of refreshing the cached adapter")
+    parser.add_argument("--revision", choices=("feedback","robust"), help="development-only proposer/guard variant")
     args = parser.parse_args()
-    trade_experiment(pd.read_csv(args.development), args.output_dir, args.runs, rich=True, micro=args.micro, marginal=args.marginal)
+    trade_experiment(pd.read_csv(args.development), args.output_dir, args.runs, rich=True, micro=args.micro, marginal=args.marginal, revision=args.revision)
     runs, summary = summarize(args.output_dir)
     runs.to_csv(args.output_dir / "runs.csv", index=False)
     summary.to_csv(args.output_dir / "summary.csv")

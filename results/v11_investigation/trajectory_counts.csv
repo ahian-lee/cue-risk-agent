@@ -1,0 +1,5 @@
+domain,role,trajectories,adopt,rollback,one_step,two_step,three_step
+ethereum,train,51,6,45,0,19,32
+ethereum,val,15,3,12,0,3,12
+gox_prior,train,96,23,73,0,16,80
+gox_prior,val,24,6,18,0,4,20

@@ -1,5 +1,9 @@
 # CUE-Agent 实验结果汇总 / Experimental Results
 
+[Qwen3-8B 三步调查 Agent 的 SFT 验收](docs/investigator_results.md)
+
+[同预算对照、标签延迟和冻结偏好策略的前向评估](docs/v10_development_results.md)
+
 ## 一、链上反欺诈单次独立盲测（BlockSec PTXPhish）
 
 18,555 笔经公共 Ethereum RPC 核验区块顺序的真实链上交易：前 75%（13,916 笔）完成模型拟合、Platt 分数校准、经验排序与 $\lambda^*=3\times 10^{-7}$ 冻结；末 25%（区块 `17915594` 起共 **4,639 笔交易、1,022 个欺诈正例**）单次开启盲测，运行 3 轮真实 `glm-5.3-flash` 独立采样：
