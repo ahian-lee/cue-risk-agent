@@ -1,0 +1,5 @@
+domain,arm,actions,json_errors,illegal,over_budget,verified,unsupported,forced_unsafe,unsafe,adopted,ap_not_up,negative_net,fp_increase,fp_count_change,harmful_alerts,missed_safe,missed_profitable,net_delta
+ethereum,Base,72,0,0,0,24,0,2,18,6,0,0,1,-3,2,6,5,0.501586651225808
+ethereum,SFT,72,0,0,0,24,0,0,17,7,0,0,2,1,3,5,4,0.6320639672262777
+gox,Base,68,0,4,0,20,0,3,14,6,1,3,5,101,5,4,2,0.10563863471373125
+gox,SFT,72,0,0,0,24,0,0,20,4,1,1,3,-2,3,6,3,0.08769396921756485

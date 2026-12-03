@@ -1,5 +1,7 @@
 # CUE-Agent: Counterfactual Utility Gating & On-Demand Adaptation for Temporal Fraud Risk
 
+[Frozen failure ledger and scope decision](docs/failure_ledger.md)
+
 [Qwen3-8B three-step investigator: Base vs SFT](docs/investigator_results.md)
 
 [Development controls, label delay and frozen preference policies](docs/v10_development_results.md)

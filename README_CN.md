@@ -1,5 +1,7 @@
 # CUE-Agent：面向时序交易风控的反事实经验门控与按需适配系统
 
+[失败拆解账与阶段止损决定](docs/failure_ledger.md)
+
 [Qwen3-8B 三步调查 Agent 的 SFT 验收](docs/investigator_results.md)
 
 [同预算对照、标签延迟和冻结偏好策略的前向评估](docs/v10_development_results.md)
